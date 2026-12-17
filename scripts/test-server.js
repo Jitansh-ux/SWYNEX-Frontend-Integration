@@ -1,0 +1,10 @@
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+import {randomBytes} from 'node:crypto';
+import {sqliteStore} from '../src/store.js';
+import {createApp} from '../src/app.js';
+const dir=mkdtempSync(join(tmpdir(),'taskflow-ui-'));
+const store=sqliteStore(join(dir,'db.sqlite'));
+const server=createApp(store,{secret:randomBytes(48).toString('hex'),staticDir:resolve('dist')}).listen(4173,'127.0.0.1');
+for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>server.close(async()=>{await store.close();rmSync(dir,{recursive:true,force:true});process.exit();}));

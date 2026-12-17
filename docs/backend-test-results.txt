@@ -1,0 +1,31 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> taskflow-fullstack@1.0.0 test
+> node --test test/*.test.js
+
+▶ TaskFlow API integration — SQLite
+  ✔ Health endpoint (55.747507ms)
+  ✔ Register accounts without exposing password hashes (735.827892ms)
+  ✔ Duplicate email returns 409 (4.892677ms)
+  ✔ Invalid registration returns 400 (3.731717ms)
+  ✔ Incorrect password returns 401 (351.480169ms)
+  ✔ Log in and issue session cookies (724.837863ms)
+  ✔ Unauthorized task request returns 401 (3.367536ms)
+  ✔ Reject mutation without CSRF header (3.277335ms)
+  ✔ Create task and persist 201 (4.736822ms)
+  ✔ Reject missing title, invalid enum, date, and userId injection (8.305621ms)
+  ✔ Read and filter owned tasks (6.101818ms)
+  ✔ Block cross-account reads, updates, and deletes (9.072817ms)
+  ✔ Update task status (3.271933ms)
+  ✔ Task survives backend and database connection restart (13.547138ms)
+  ✔ Delete task and verify 404 (4.879853ms)
+  ✔ Logout clears session cookie (3.241732ms)
+✔ TaskFlow API integration — SQLite (1975.20409ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2529.599808
